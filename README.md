@@ -1,5 +1,5 @@
 # Semantic Segmentation 
-### Using UNet Model and Jupyter Notebook
+### Using UNet Model and PyTorch
 <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-v3.9.7-blue.svg?logo=python&style=for-the-badge" /></a>
 <a href="https://www.anaconda.org/"><img src="https://img.shields.io/badge/conda-v4.10.3-blue.svg?logo=conda&style=for-the-badge" /></a>
 <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-v1.10.0-red.svg?logo=PyTorch&style=for-the-badge" /></a>
@@ -17,36 +17,36 @@ conda create --name env-name gitpython
 2. Clone Github
 ```
 from git import Repo
-Repo.clone_from("https://github.com/ihamdi/Semantic-Segmentation.git","/your/directory/")
+Repo.clone_from("https://github.com/ihamdi/Car-Segmentation.git","/your/directory/")
 ```
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; or [download](https://github.com/ihamdi/Semantic-Segmentation/archive/refs/heads/main.zip) and extract a copy of the files.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; or [download](https://github.com/ihamdi/Car-Segmentation/archive/refs/heads/main.zip) and extract a copy of the files.
 
 3. Install [PyTorch](https://pytorch.org/get-started/locally/) according to your machine. For example:
 ```
 conda install pytorch torchvision torchaudio cudatoolkit=10.2 -c pytorch
 ```
 
-4. Install dependencies from [`requirements.txt`](https://github.com/ihamdi/Semantic-Segmentation/blob/main/requirements.txt) file:
+4. Install dependencies from [`requirements.txt`](https://github.com/ihamdi/Car-Segmentation/blob/main/requirements.txt) file:
 ```
 pip install -r requirements.txt
 ```
 
 5. Download Data:
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Run [`python scripts/download_data.py`](https://github.com/ihamdi/Semantic-Segmentation/blob/main/scripts/download_data.py) to download the data using the Kaggle API and extract it automatically. If you haven't used Kaggle API before, please take a look at the instructions at the bottom on how to get your API key.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Run [`python scripts/download_data.py`](https://github.com/ihamdi/Car-Segmentation/blob/main/scripts/download_data.py) to download the data using the Kaggle API and extract it automatically. If you haven't used Kaggle API before, please take a look at the instructions at the bottom on how to get your API key.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Otherwise, download the files from the official [Carvana Image Masking Challenge](https://www.kaggle.com/c/carvana-image-masking-challenge/data) page and extract "train_hq.zip" to [`imgs`](https://github.com/ihamdi/Semantic-Segmentation/tree/main/data/imgs) and "train_masks.zip" to [`masks`](https://github.com/ihamdi/Semantic-Segmentation/tree/main/data/masks) folders in the [`data`](https://github.com/ihamdi/Semantic-Segmentation/tree/main/data) directory.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Otherwise, download the files from the official [Carvana Image Masking Challenge](https://www.kaggle.com/c/carvana-image-masking-challenge/data) page and extract "train_hq.zip" to [`imgs`](https://github.com/ihamdi/Car-Segmentation/tree/main/data/imgs) and "train_masks.zip" to [`masks`](https://github.com/ihamdi/Car-Segmentation/tree/main/data/masks) folders in the [`data`](https://github.com/ihamdi/Car-Segmentation/tree/main/data) directory.
 
 ## Folder Structure
-1. [`data`](https://github.com/ihamdi/Semantic-Segmentation/tree/main/data) directory contains [`imgs`](https://github.com/ihamdi/Semantic-Segmentation/tree/main/data/imgs) and [`masks`](https://github.com/ihamdi/Semantic-Segmentation/tree/main/data/masks) folders.
+1. [`data`](https://github.com/ihamdi/Car-Segmentation/tree/main/data) directory contains [`imgs`](https://github.com/ihamdi/Car-Segmentation/tree/main/data/imgs) and [`masks`](https://github.com/ihamdi/Car-Segmentation/tree/main/data/masks) folders.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; i. [`imgs`](https://github.com/ihamdi/Semantic-Segmentation/tree/main/data/imgs) subfolder is where the images are expected to be.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; i. [`imgs`](https://github.com/ihamdi/Car-Segmentation/tree/main/data/imgs) subfolder is where the images are expected to be.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ii. [`masks`](https://github.com/ihamdi/Semantic-Segmentation/tree/main/data/masks) subfolder is where the images are expected to be.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ii. [`masks`](https://github.com/ihamdi/Car-Segmentation/tree/main/data/masks) subfolder is where the images are expected to be.
 
-2. [`scripts`](https://github.com/ihamdi/Semantic-Segmentation/tree/main/scripts) directory contains [`download_data.py`](https://github.com/ihamdi/Semantic-Segmentation/blob/main/scripts/download_data.py) used to download the dataset directly from Kaggle.
-3. [`unet`](https://github.com/ihamdi/Semantic-Segmentation/tree/main/unet) directory contains UNet model.
-4. [`utils`](https://github.com/ihamdi/Semantic-Segmentation/tree/main/utils) directory contains data-loading and dice-score files.
+2. [`scripts`](https://github.com/ihamdi/Car-Segmentation/tree/main/scripts) directory contains [`download_data.py`](https://github.com/ihamdi/Car-Segmentation/blob/main/scripts/download_data.py) used to download the dataset directly from Kaggle.
+3. [`unet`](https://github.com/ihamdi/Car-Segmentation/tree/main/unet) directory contains UNet model.
+4. [`utils`](https://github.com/ihamdi/Car-Segmentation/tree/main/utils) directory contains data-loading and dice-score files.
 
 
 ## Dataset
@@ -59,7 +59,7 @@ Run the following command
 ```
 python train.py
 ```
-The program by default will train with 5 epochs with a batch size = 1, learning rate = 0.00001, num workers = 0, scale = 0.5, mixed precision enabled, and uses 10% of the dataset for validation. You can pass the following arguments to change the default values:
+The program by default will train with 5 epochs with a batch size = 1, learning rate = 0.00001, num workers = 0, scale = 0.5, mixed precision disabled, and uses 10% of the dataset for validation. You can pass the following arguments to change the default values:
 1. Epochs: --epochs
 2. Batch Size: --batch-size
 3. Learning Rate: --learning-rate
@@ -71,7 +71,7 @@ The program by default will train with 5 epochs with a batch size = 1, learning 
 
 For example:
 ```
-python train.py sample-size 500 num-workers 15 --amp
+python train.py --sample-size 500 --num-workers 15 --amp
 ```
 
 ## Results
